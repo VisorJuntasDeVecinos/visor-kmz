@@ -67,11 +67,13 @@ button { cursor: pointer; }
 /* Botón y panel de capas */
 .layers-button {
   position: fixed; z-index: 1000; top: 14px; right: 14px;
-  display: flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px;
-  border: 0; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); font-weight: 600;
+  display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px;
+  border: 2px solid #fff; border-radius: var(--radius); background: var(--bar); color: #fff;
+  box-shadow: 0 2px 8px rgba(20, 35, 40, .35); font-weight: 700; font-size: 15.5px;
 }
+.layers-button:hover { background: #2c3d45; }
 .layers-button svg, .sym { flex-shrink: 0; }
-.layers-button svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.layers-button svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
 .layers-card {
   position: fixed; z-index: 1001; top: 14px; right: 14px; width: 290px;
   max-height: calc(100% - 28px); overflow-y: auto;
