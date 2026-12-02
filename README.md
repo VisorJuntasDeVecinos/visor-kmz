@@ -6,13 +6,10 @@ Mapa público de las juntas de vecinos, las unidades vecinales y el límite comu
 
 ## Capas y controles
 
-- Límite comunal, sin relleno y con borde destacado.
-- 27 unidades vecinales con color por código y 50% de transparencia inicial, ajustable entre 0 y 100%.
-- Juntas de vecinos del KMZ original, visibles también en la vista general. Conserva las fichas y el enlace a Google Maps.
-- Controles independientes para cada capa y sus nombres. Las etiquetas evitan superposiciones y aparecen progresivamente al acercarse.
-- Leyenda que puede ocultarse; cada unidad de la leyenda permite acercar el mapa a su territorio.
-- Selector de mapa base sin API key: OpenStreetMap (por defecto), Satélite (Esri, con nombres) y Topográfico (Esri).
-- Botones para ver toda la comuna o todas las juntas; panel plegable en celulares.
+- Mapa a pantalla completa con barra superior, buscador y panel de capas plegable; funciona en celular y escritorio.
+- Buscador de juntas por su nombre propio (no hace falta escribir "JJ.VV"), por número o por unidad vecinal. Ignora tildes y mayúsculas.
+- Capas: juntas de vecinos (con su ficha y enlace a Google Maps), unidades vecinales (desactivadas al cargar) y límite comunal. Las etiquetas evitan superponerse.
+- Mapa base sin API key: calles (OpenStreetMap), satélite y relieve (Esri).
 
 ## Datos
 
