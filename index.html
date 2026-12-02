@@ -28,6 +28,13 @@
         <label class="layer-row"><input type="checkbox" id="juntas" checked disabled><span class="symbol point"></span><span>Juntas de vecinos <small id="cantidad-juntas"></small></span></label>
         <label class="sub-row"><input type="checkbox" id="nombres-juntas" checked disabled> Nombres de las juntas</label>
       </fieldset>
+      <fieldset class="basemap-group">
+        <legend>Mapa base</legend>
+        <label class="layer-row"><input type="radio" name="mapa-base" value="calles" checked><span>Calles <small>CARTO Voyager</small></span></label>
+        <label class="layer-row"><input type="radio" name="mapa-base" value="osm"><span>OpenStreetMap</span></label>
+        <label class="layer-row"><input type="radio" name="mapa-base" value="satelite"><span>Satélite <small>Esri, con nombres</small></span></label>
+        <label class="layer-row"><input type="radio" name="mapa-base" value="topografico"><span>Topográfico <small>Esri</small></span></label>
+      </fieldset>
       <div class="actions"><button id="ver-comuna" disabled>Ver comuna completa</button><button id="ver-juntas" class="secondary" disabled>Ver todas las juntas</button></div>
       <label class="legend-toggle"><input type="checkbox" id="mostrar-leyenda" checked> Mostrar leyenda</label>
       <section id="leyenda" aria-label="Leyenda">

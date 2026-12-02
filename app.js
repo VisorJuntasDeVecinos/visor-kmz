@@ -3,9 +3,33 @@
 const byId = id => document.getElementById(id);
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const map = L.map('map', {zoomControl: true}).setView([-37.08, -72.57], 11);
-L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
-  maxZoom: 19, attribution: 'Tiles &copy; Esri'
-}).addTo(map);
+// Mapas base sin API key. Cada opción indica su atribución obligatoria.
+const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+const basemaps = {
+  calles: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd', maxZoom: 20, attribution: OSM_ATTR + ' &copy; <a href="https://carto.com/attributions">CARTO</a>'
+  }),
+  osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19, attribution: OSM_ATTR
+  }),
+  satelite: L.layerGroup([
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19, attribution: 'Imágenes &copy; Esri, Maxar, Earthstar Geographics'
+    }),
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19
+    })
+  ]),
+  topografico: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 19, attribution: 'Tiles &copy; Esri'
+  })
+};
+let currentBasemap = basemaps.calles.addTo(map);
+document.querySelectorAll('input[name="mapa-base"]').forEach(input => input.addEventListener('change', () => {
+  if (!input.checked || !basemaps[input.value]) return;
+  map.removeLayer(currentBasemap);
+  currentBasemap = basemaps[input.value].addTo(map);
+}));
 L.control.scale({imperial: false, position: 'bottomleft'}).addTo(map);
 map.createPane('unidades').style.zIndex = 350;
 map.createPane('limite').style.zIndex = 410;

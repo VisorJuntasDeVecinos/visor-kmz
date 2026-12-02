@@ -11,6 +11,7 @@ Mapa público de las juntas de vecinos, las unidades vecinales y el límite comu
 - Juntas de vecinos del KMZ original, visibles también en la vista general. Conserva las fichas y el enlace a Google Maps.
 - Controles independientes para cada capa y sus nombres. Las etiquetas evitan superposiciones y aparecen progresivamente al acercarse.
 - Leyenda que puede ocultarse; cada unidad de la leyenda permite acercar el mapa a su territorio.
+- Selector de mapa base sin API key: Calles (CARTO Voyager, por defecto), OpenStreetMap, Satélite (Esri, con nombres) y Topográfico (Esri).
 - Botones para ver toda la comuna o todas las juntas; panel plegable en celulares.
 
 ## Datos
