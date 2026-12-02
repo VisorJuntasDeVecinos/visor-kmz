@@ -6,9 +6,6 @@ const map = L.map('map', {zoomControl: true}).setView([-37.08, -72.57], 11);
 // Mapas base sin API key. Cada opción indica su atribución obligatoria.
 const OSM_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
 const basemaps = {
-  calles: L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd', maxZoom: 20, attribution: OSM_ATTR + ' &copy; <a href="https://carto.com/attributions">CARTO</a>'
-  }),
   osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19, attribution: OSM_ATTR
   }),
@@ -24,7 +21,7 @@ const basemaps = {
     maxZoom: 19, attribution: 'Tiles &copy; Esri'
   })
 };
-let currentBasemap = basemaps.calles.addTo(map);
+let currentBasemap = basemaps.osm.addTo(map);
 document.querySelectorAll('input[name="mapa-base"]').forEach(input => input.addEventListener('change', () => {
   if (!input.checked || !basemaps[input.value]) return;
   map.removeLayer(currentBasemap);
